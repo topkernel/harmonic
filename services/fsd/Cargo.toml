@@ -1,0 +1,13 @@
+[package]
+name = "harmonic-fsd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "harmonic-fsd"
+path = "src/main.rs"
+
+[dependencies]
+harmonic-fs = { path = "../../crates/fs" }
+harmonic-syscall = { path = "../../crates/syscall", features = ["linux_compat"] }

@@ -1,0 +1,13 @@
+[package]
+name = "harmonic-netd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "harmonic-netd"
+path = "src/main.rs"
+
+[dependencies]
+harmonic-net = { path = "../../crates/net" }
+harmonic-syscall = { path = "../../crates/syscall", features = ["linux_compat"] }

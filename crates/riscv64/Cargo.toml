@@ -1,0 +1,20 @@
+[package]
+name = "harmonic-riscv64"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+riscv = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+# 用于测试的依赖
+
+[features]
+default = []
+
+# QEMU virt 平台支持
+qemu-virt = []

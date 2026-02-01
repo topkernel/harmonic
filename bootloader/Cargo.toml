@@ -1,0 +1,27 @@
+[package]
+name = "harmonic-bootloader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["x86_64"]
+x86_64 = ["dep:x86"]
+aarch64 = ["dep:aarch64-cpu"]
+riscv64 = ["dep:riscv"]
+
+[dependencies]
+bitflags.workspace = true
+log.workspace = true
+
+[dependencies.x86]
+workspace = true
+optional = true
+
+[dependencies.aarch64-cpu]
+workspace = true
+optional = true
+
+[dependencies.riscv]
+workspace = true
+optional = true

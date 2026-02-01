@@ -1,0 +1,20 @@
+[package]
+name = "harmonic-x86_64"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+x86 = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+# 用于测试的依赖
+
+[features]
+default = []
+
+# QEMU 支持
+qemu = []

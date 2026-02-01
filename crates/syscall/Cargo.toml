@@ -1,0 +1,13 @@
+[package]
+name = "harmonic-syscall"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+linux_compat = []
+
+[dependencies]
+bitflags.workspace = true
+log.workspace = true

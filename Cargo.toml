@@ -1,0 +1,69 @@
+[workspace]
+resolver = "2"
+members = [
+    # 核心模块
+    "crates/mm",
+    "crates/process",
+    "crates/fs",
+    "crates/driver",
+    "crates/syscall",
+    "crates/net",
+
+    # 架构支持（独立 crate）
+    "crates/aarch64",
+    "crates/x86_64",
+    "crates/riscv64",
+
+    # 内核
+    "kernel",
+
+    # 用户态服务（可选）
+    "services/fsd",
+    "services/netd",
+
+    # 引导和工具
+    "bootloader",
+    "initrd",
+    "tools/build",
+    "tools/debug",
+]
+
+# 默认构建成员（排除需要 std 的工具）
+default-members = [
+    "crates/*",
+    "kernel",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["Harmonic OS Developers"]
+repository = "https://github.com/harmonic-os/harmonic"
+
+[workspace.dependencies]
+# Architecture dependencies
+x86 = "0.52"
+aarch64-cpu = "9.0"
+riscv = { git = "https://github.com/rust-embedded/riscv" }
+
+# Memory management
+buddy-system = "0.2"
+spin = "0.9"
+
+# Synchronization
+lock_api = "0.4"
+
+# Utilities
+bitflags = "2.4"
+log = "0.4"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true

@@ -1,0 +1,16 @@
+[package]
+name = "harmonic-mm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# 核心依赖
+bitflags.workspace = true
+log.workspace = true
+
+# 同步原语
+spin.workspace = true
+
+# 内存分配器
+buddy-system.workspace = true

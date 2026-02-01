@@ -1,0 +1,52 @@
+[package]
+name = "harmonic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "harmonic"
+path = "src/main.rs"
+
+[features]
+# 最小内核模式：只有架构抽象和系统调用（符合设计文档）
+default = ["aarch64", "syscall"]
+
+# 嵌入式模式：所有核心模块在内核态
+embedded = ["aarch64", "syscall", "mm", "process", "driver"]
+
+# 架构支持（每个架构是独立的 crate）
+aarch64 = ["harmonic-aarch64"]
+x86_64 = ["harmonic-x86_64"]
+riscv64 = ["harmonic-riscv64"]
+
+# 核心模块（可选：可编译为内核态或用户态服务）
+mm = ["harmonic-mm"]
+process = ["harmonic-process"]
+driver = ["harmonic-driver"]
+syscall = ["harmonic-syscall", "harmonic-syscall/linux_compat"]
+
+# 可选模块（通常作为用户态服务：FSD、NetD）
+fs = ["harmonic-fs"]
+net = ["harmonic-net"]
+
+# 完整配置（宏内核模式 - 所有模块在内核态）
+all = ["mm", "process", "driver", "fs", "net"]
+
+[dependencies]
+# 架构依赖（每个架构独立）
+harmonic-aarch64 = { path = "../crates/aarch64", optional = true }
+harmonic-x86_64 = { path = "../crates/x86_64", optional = true }
+harmonic-riscv64 = { path = "../crates/riscv64", optional = true }
+
+# 核心模块依赖
+harmonic-mm = { path = "../crates/mm", optional = true }
+harmonic-process = { path = "../crates/process", optional = true }
+harmonic-fs = { path = "../crates/fs", optional = true }
+harmonic-driver = { path = "../crates/driver", optional = true }
+harmonic-syscall = { path = "../crates/syscall", optional = true }
+harmonic-net = { path = "../crates/net", optional = true }
+
+# 通用依赖
+bitflags.workspace = true
+log.workspace = true

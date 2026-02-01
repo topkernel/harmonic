@@ -1,0 +1,16 @@
+[package]
+name = "harmonic-process"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bitflags.workspace = true
+log.workspace = true
+spin.workspace = true
+
+# 依赖其他核心模块
+harmonic-mm = { path = "../mm" }
+
+# 架构相关依赖
+harmonic-aarch64 = { path = "../aarch64" }
